@@ -1,0 +1,85 @@
+.custom-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(12, 20, 40, 0.58);
+}
+
+.custom-modal {
+  width: min(100%, 440px);
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  color: #17213d;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.custom-modal h2 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.custom-modal p {
+  margin: 0;
+  line-height: 1.55;
+  color: #58627a;
+}
+
+.custom-modal-field {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.custom-modal-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd2df;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+.custom-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.custom-modal-actions button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.custom-modal-cancel {
+  background: #eef1f6;
+  color: #17213d;
+}
+
+.custom-modal-confirm {
+  background: #17213d;
+  color: #fff;
+}
+
+.custom-modal-confirm.is-danger {
+  background: #b42318;
+}
+
+@media (max-width: 480px) {
+  .custom-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .custom-modal-actions button {
+    width: 100%;
+  }
+}

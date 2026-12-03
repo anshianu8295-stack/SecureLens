@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My profile | SecureLens</title><link rel="stylesheet" href="../../assets/css/style.css"><script defer src="../../assets/js/app.js"></script></head>
+<body class="account-page reference-account-page">
+  <header class="reference-header"><div class="reference-header-inner">
+    <a class="reference-brand" href="../../index.html"><span class="reference-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 11h14a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><path d="m23 15 6-3v11l-6-3M9 11l2-3h5l2 3"/></svg></span>SecureLens</a>
+    <nav class="reference-nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../index.html#featured">Shop</a><a href="../../index.html#featured">Offers</a><a href="../../index.html#why">Reviews</a><a href="../../index.html#why">About Us</a><a href="../../index.html#contact">Contact Us</a></nav>
+    <div class="reference-actions"><a class="reference-account" href="profile.html" aria-label="My account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0Z"/></svg></a></div>
+  </div></header>
+  <div class="account-breadcrumb"><div class="account-max-width"><a href="../../index.html">Home</a><span>/</span><span>My Account</span><span>/</span><strong>Profile Settings</strong></div></div>
+  <section class="profile-summary account-max-width">
+    <div class="profile-avatar reference-profile-avatar" id="profile-avatar" aria-label="Profile photo">S</div>
+    <div class="profile-summary-copy"><div class="verified-label"><span>✓</span> Verified Customer</div><h1 id="profile-name">My profile</h1><p>SecureLens customer <span aria-hidden="true">·</span> <strong id="profile-email">Loading account details…</strong></p></div>
+    <div class="profile-summary-actions"><a class="button primary" href="edit-profile.html">✎ &nbsp; Edit profile</a><button id="logout-button" class="button secondary" type="button">Sign out</button></div>
+  </section>
+
+  <main class="reference-account-layout account-max-width">
+    <aside class="account-sidebar">
+      <span class="account-sidebar-title">Account overview</span>
+      <a class="active" href="profile.html"><span>▣</span> Personal information</a>
+      <a href="addresses.html"><span>⌖</span> Saved addresses</a>
+      <a href="profile.html#security"><span>♢</span> Security &amp; password</a>
+      <a href="../../index.html"><span>⌂</span> Continue shopping</a>
+    </aside>
+    <section class="account-content profile-content">
+      <section class="profile-card reference-profile-card">
+        <div class="reference-card-heading"><div><h2>Personal Details</h2><p>Manage your contact details and account information.</p></div><a class="button secondary button-small" href="edit-profile.html">Edit profile</a></div>
+        <div class="reference-personal-grid"><div class="detail-item"><small>Full name</small><strong id="profile-name-detail">—</strong></div><div class="detail-item"><small>Company / organization</small><strong id="profile-company">—</strong></div><div class="detail-item"><small>Email address</small><strong id="profile-email-detail">—</strong><span class="verified-inline">✓ Verified</span></div><div class="detail-item"><small>Phone number</small><strong id="profile-phone">—</strong></div></div>
+      </section>
+
+      <section class="profile-card reference-profile-card">
+        <div class="reference-card-heading"><div><h2>Profile Photo</h2><p>Use a clear photo for your SecureLens account.</p></div></div>
+        <div class="profile-photo-row"><img id="profile-image-preview" src="" alt="Current profile photo" hidden><form id="profile-image-form" enctype="multipart/form-data"><div class="form-group"><label for="profile-image-file">Choose a new image</label><input id="profile-image-file" name="profileImage" type="file" accept="image/png,image/jpeg,image/webp"></div><button class="button secondary" type="submit">Upload photo</button></form></div>
+      </section>
+
+      <section class="profile-card reference-profile-card">
+        <div class="reference-card-heading"><div><h2>Default Delivery Address</h2><p>Address selected for your account.</p></div><a class="button secondary button-small" href="addresses.html">Manage addresses</a></div>
+        <div id="default-address-preview" class="reference-address-preview"><p>Loading your saved address…</p></div>
+      </section>
+
+      <section class="profile-card reference-profile-card" id="security">
+        <div class="reference-card-heading"><div><h2>Security &amp; Login</h2><p>Update the password used to sign in to your account.</p></div><span class="secure-status">Secure account</span></div>
+        <form id="change-password-form" novalidate>
+          <div class="form-group"><label for="currentPassword">Current password</label><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required></div>
+          <div class="form-row"><div class="form-group"><label for="newPassword">New password</label><input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}" title="Use at least 8 characters, including uppercase, lowercase, and a number" required></div><div class="form-group"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div></div>
+          <button class="button primary" type="submit">Change password</button>
+        </form>
+      </section>
+    </section>
+  </main>
+</body></html>

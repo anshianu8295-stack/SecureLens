@@ -1,0 +1,11 @@
+{
+  "name": "securelens-cctv-store",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix Frontend run dev",
+    "build": "npm --prefix Frontend run build",
+    "seed:catalog": "npm --prefix Backend run seed:catalog",
+    "migrate:inventory": "npm --prefix Backend run migrate:inventory"
+  }
+}

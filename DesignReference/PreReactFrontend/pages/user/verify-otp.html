@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verify your email | SecureLens</title><link rel="stylesheet" href="../../assets/css/style.css"><script defer src="../../assets/js/app.js"></script></head>
+<body class="auth-page">
+  <header class="auth-page-header"><a class="auth-shell-brand" href="../../index.html"><span class="auth-shell-mark">◉</span>SecureLens</a><a class="auth-shell-account" href="../../index.html" aria-label="Return home"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0Z"/></svg></a></header>
+  <main class="auth-card auth-otp-card">
+    <div class="auth-symbol auth-symbol-dark" aria-hidden="true">✉</div><span class="auth-eyebrow">Two-factor authentication</span><h1>Verify Your Identity</h1>
+    <p class="intro">A 6-digit verification code was sent to your email address.</p>
+    <p class="otp-recipient"><span aria-hidden="true">✉</span> <strong id="otp-email-label">your email address</strong></p>
+    <form id="otp-form" novalidate><input id="otp-email" name="email" type="hidden"><input id="otp" name="otp" type="hidden">
+      <div class="otp-boxes" aria-label="Six-digit verification code">
+        <input class="otp-box" data-otp-digit type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" aria-label="Digit 1" required>
+        <input class="otp-box" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" required>
+        <input class="otp-box" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" required>
+        <input class="otp-box" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" required>
+        <input class="otp-box" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" required>
+        <input class="otp-box" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" required>
+      </div>
+      <button class="button primary" type="submit">Authorize &amp; Continue <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="auth-links otp-controls"><span id="otp-timer" class="timer" aria-live="polite">Code expires in 01:00</span><button id="resend-otp" class="text-button" type="button" disabled>Resend code</button></div>
+    <div class="auth-assurance-inline"><span>256-bit SSL safeguarded</span><span>Secure verification</span></div>
+    <p class="auth-foot"><a href="register.html">← Back to create account</a></p>
+  </main>
+</body></html>

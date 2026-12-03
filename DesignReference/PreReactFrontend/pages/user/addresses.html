@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saved addresses | SecureLens</title><link rel="stylesheet" href="../../assets/css/style.css"><script defer src="../../assets/js/app.js"></script></head>
+<body class="account-page reference-account-page">
+  <header class="reference-header"><div class="reference-header-inner">
+    <a class="reference-brand" href="../../index.html"><span class="reference-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 11h14a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><path d="m23 15 6-3v11l-6-3M9 11l2-3h5l2 3"/></svg></span>SecureLens</a>
+    <nav class="reference-nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../index.html#featured">Shop</a><a href="../../index.html#featured">Offers</a><a href="../../index.html#why">Reviews</a><a href="../../index.html#why">About Us</a><a href="../../index.html#contact">Contact Us</a></nav>
+    <div class="reference-actions"><a class="reference-account" href="profile.html" aria-label="My account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0Z"/></svg></a></div>
+  </div></header>
+  <div class="account-breadcrumb"><div class="account-max-width"><a href="../../index.html">Home</a><span>/</span><a href="profile.html">My Account</a><span>/</span><strong>Saved Addresses</strong></div></div>
+  <main class="reference-address-page account-max-width">
+    <div class="reference-address-title"><div><div class="reference-title-row"><h1>Saved Addresses</h1><span class="address-count" id="address-count">Loading…</span></div><p>Manage delivery locations linked to your SecureLens account.</p></div><button id="add-address" class="button primary" type="button">＋ Add New Address</button></div>
+    <div class="address-info-strip" aria-label="Address management details"><article><span>⌖</span><div><small>YOUR ADDRESSES</small><strong>Keep delivery details up to date</strong></div></article><article><span>◉</span><div><small>DEFAULT LOCATION</small><strong>Choose your preferred address</strong></div></article><article><span>♢</span><div><small>ACCOUNT ACCESS</small><strong>Only you can manage saved details</strong></div></article></div>
+    <div id="address-message" class="form-message" hidden></div>
+    <div id="address-list" class="address-list reference-address-list" aria-live="polite"><div class="content-card"><p>Loading saved addresses…</p></div></div>
+  </main>
+
+  <div id="address-modal" class="modal-backdrop" aria-hidden="true"><section class="address-modal" role="dialog" aria-modal="true" aria-labelledby="address-modal-title"><div class="address-modal-heading"><div><span class="eyebrow">Delivery details</span><h2 id="address-modal-title">Add a new address</h2></div><button id="close-address-modal" class="icon-button modal-close" type="button" aria-label="Close">×</button></div>
+    <form id="address-form" novalidate><input id="address-id" name="addressId" type="hidden">
+      <div class="form-row"><div class="form-group"><label for="label">Address label</label><select id="label" name="label"><option>Home</option><option>Office</option><option>Warehouse</option></select></div><div class="form-group"><label for="fullName">Recipient name</label><input id="fullName" name="fullName" autocomplete="name" minlength="2" maxlength="80" required></div></div>
+      <div class="form-row"><div class="form-group"><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization" maxlength="100"></div><div class="form-group"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" maxlength="10" required></div></div>
+      <div class="form-group"><label for="line1">Address line 1</label><input id="line1" name="line1" autocomplete="address-line1" minlength="3" maxlength="150" required></div>
+      <div class="form-group"><label for="line2">Address line 2 <span class="optional-label">(optional)</span></label><input id="line2" name="line2" autocomplete="address-line2" maxlength="150"></div>
+      <div class="form-group"><label for="landmark">Landmark <span class="optional-label">(optional)</span></label><input id="landmark" name="landmark" placeholder="Nearby landmark" maxlength="100"></div>
+      <div class="form-row"><div class="form-group"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" minlength="2" maxlength="80" required></div><div class="form-group"><label for="state">State</label><input id="state" name="state" autocomplete="address-level1" minlength="2" maxlength="80" required></div></div>
+      <div class="form-row"><div class="form-group"><label for="pincode">PIN code</label><input id="pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" title="Enter a valid 6-digit PIN code" maxlength="6" required></div><label class="checkbox-row address-default-check"><input id="address-default" name="isDefault" type="checkbox"><span>Set as default address</span></label></div>
+      <div class="address-modal-actions"><button id="cancel-address" class="button secondary" type="button">Cancel</button><button class="button primary" type="submit">Save Address</button></div>
+    </form>
+  </section></div>
+</body></html>

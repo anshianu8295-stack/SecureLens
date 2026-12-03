@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit profile | SecureLens</title><link rel="stylesheet" href="../../assets/css/style.css"><script defer src="../../assets/js/app.js"></script></head>
+<body class="account-page reference-account-page">
+  <header class="reference-header"><div class="reference-header-inner">
+    <a class="reference-brand" href="../../index.html"><span class="reference-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 11h14a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><path d="m23 15 6-3v11l-6-3M9 11l2-3h5l2 3"/></svg></span>SecureLens</a>
+    <nav class="reference-nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../index.html#featured">Shop</a><a href="../../index.html#featured">Offers</a><a href="../../index.html#why">Reviews</a><a href="../../index.html#why">About Us</a><a href="../../index.html#contact">Contact Us</a></nav>
+    <div class="reference-actions"><a class="reference-account" href="profile.html" aria-label="My account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0Z"/></svg></a></div>
+  </div></header>
+  <div class="account-breadcrumb"><div class="account-max-width"><a href="../../index.html">Home</a><span>/</span><a href="profile.html">My Account</a><span>/</span><strong>Edit Profile</strong></div></div>
+  <section class="profile-summary account-max-width edit-summary"><div class="edit-summary-icon">✎</div><div class="profile-summary-copy"><span class="verified-label">Account settings</span><h1>Edit Profile</h1><p>Update your details and verify any new email address.</p></div><a class="button secondary" href="profile.html">Back to My Profile</a></section>
+  <main class="reference-account-layout account-max-width edit-account-layout">
+    <aside class="account-sidebar"><span class="account-sidebar-title">Account overview</span><a href="profile.html"><span>▣</span> Personal information</a><a href="addresses.html"><span>⌖</span> Saved addresses</a><a class="active" href="edit-profile.html"><span>✎</span> Edit profile</a><a href="profile.html#security"><span>♢</span> Security &amp; password</a></aside>
+    <section class="account-content profile-content"><div id="edit-message" class="form-message" hidden></div>
+      <section class="profile-card reference-profile-card"><div class="reference-card-heading"><div><h2>Personal Information</h2><p>Keep your account contact details current.</p></div></div>
+        <form id="edit-profile-form" novalidate><div class="form-group"><label for="edit-name">Full name</label><input id="edit-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="50" required></div><div class="form-row"><div class="form-group"><label for="edit-phone">Phone number</label><input id="edit-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" maxlength="10" required></div><div class="form-group"><label for="edit-company">Company / organization <span class="optional-label">(optional)</span></label><input id="edit-company" name="company" type="text" autocomplete="organization" maxlength="100"></div></div><button class="button primary" type="submit">Save Changes</button></form>
+      </section>
+      <section class="profile-card reference-profile-card" id="email-verification"><div class="reference-card-heading"><div><h2>Email Address</h2><p>Your new email becomes active after you verify the one-time code.</p></div><span class="secure-status">Verified change</span></div>
+        <div id="email-message" class="form-message" hidden></div><form id="email-request-form" novalidate><div class="form-group"><label for="new-email">New email address</label><input id="new-email" name="newEmail" type="email" autocomplete="email" placeholder="new-address@example.com" required></div><button class="button secondary" type="submit">Send Verification Code</button></form>
+        <div id="email-verify-panel" class="email-verify-panel" hidden><div class="divider"></div><p>Enter the 6-digit code sent to your new email address.</p><form id="email-verify-form" novalidate><div class="form-group"><label for="email-change-otp">Verification code</label><input id="email-change-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code" required></div><button class="button primary" type="submit">Verify Email Address</button></form><div class="otp-controls"><span id="otp-timer" class="timer" aria-live="polite">Code expires in 01:00</span><button id="resend-otp" class="text-button" type="button" disabled>Resend code</button></div></div>
+      </section>
+    </section>
+  </main>
+</body></html>

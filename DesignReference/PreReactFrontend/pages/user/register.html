@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create account | SecureLens</title><link rel="stylesheet" href="../../assets/css/style.css"><script defer src="../../assets/js/app.js"></script></head>
+<body class="auth-page">
+  <header class="auth-page-header"><a class="auth-shell-brand" href="../../index.html"><span class="auth-shell-mark">◉</span>SecureLens</a><a class="auth-shell-account" href="../../index.html" aria-label="Return home"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0Z"/></svg></a></header>
+  <main class="auth-card wide auth-register-card">
+    <div class="auth-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15 10l2 2 4-4"/></svg></div><h1>Create Your Account</h1><p class="intro">Join SecureLens to manage CCTV camera orders, warranty cards, and 24/7 technical support.</p>
+    <form id="register-form" novalidate>
+      <div class="form-group"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="e.g., Anshi Varma" minlength="2" maxlength="50" required></div>
+      <div class="form-group"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+      <div class="form-group"><label for="phone">Mobile number</label><div class="phone-field"><span>+91</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" maxlength="10" required></div></div>
+      <div class="form-group"><div class="auth-label-row"><label for="password">Password</label><small>Min. 8 characters</small></div><input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a secure password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}" title="Use at least 8 characters, including uppercase, lowercase, and a number" required><p id="password-strength" class="password-strength" aria-live="polite">Use uppercase, lowercase and a number</p></div>
+      <div class="form-group"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" minlength="8" required></div>
+      <label class="checkbox-row auth-terms"><input type="checkbox" required><span>I agree to the Terms of Service and Privacy Policy.</span></label>
+      <button class="button primary" type="submit">Create Account <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="auth-divider">OR CONTINUE WITH</div>
+    <div id="google-signin-button" class="google-signin-slot" data-button-text="signup_with"></div>
+    <p id="google-signin-status" class="google-signin-status" role="status" aria-live="polite"></p>
+    <p class="auth-foot">Already have a SecureLens account? <a class="link-button" href="login.html">Sign in →</a></p>
+  </main>
+</body></html>
