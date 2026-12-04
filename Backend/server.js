@@ -25,6 +25,7 @@ import adminCouponRoutes from './routes/adminCouponRoutes.js';
 import walletRoutes from './routes/walletRoutes.js';
 import adminWalletRoutes from './routes/adminWalletRoutes.js';
 const app = express();
+app.set('trust proxy', 'loopback');
 const jwtSecret = String(process.env.JWT_SECRET || '');
 if (
   jwtSecret.length < 32 ||
@@ -103,6 +104,6 @@ app.use(errorHandler);
 
 connectDB()
   .then(() =>
-    httpServer.listen(process.env.PORT, () => console.log(`Server on ${process.env.PORT}`)),
+    httpServer.listen(process.env.PORT, '127.0.0.1', () => console.log(`Server on ${process.env.PORT}`)),
   )
   .catch((err) => console.error('DB connection failed:', err.message));
