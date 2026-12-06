@@ -1,5 +1,10 @@
 import bcrypt from 'bcryptjs';
+import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { OAuth2Client } from 'google-auth-library';
+import sharp from 'sharp';
+import { fileURLToPath } from 'node:url';
 import User from '../models/User.js';
 import Otp from '../models/Otp.js';
 import ApiError from '../utils/ApiError.js';
@@ -8,6 +13,7 @@ import { issueOtp, checkOtp } from '../utils/otp.js';
 import { signToken } from '../middleware/auth.js';
 
 const googleClient = new OAuth2Client();
+const uploadDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../uploads');
 
 const safe = (u) => ({
   id: u._id,
@@ -224,8 +230,28 @@ export const uploadProfileImage = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Please choose an image');
   }
 
-  req.user.profileImage = `/uploads/${req.file.filename}`;
-  await req.user.save();
+  const filename = `${crypto.randomUUID()}.webp`;
+  const imagePath = path.join(uploadDirectory, filename);
+  await fs.mkdir(uploadDirectory, { recursive: true });
+
+  try {
+    await sharp(req.file.buffer)
+      .rotate()
+      .resize(1024, 1024, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 82 })
+      .toFile(imagePath);
+  } catch (error) {
+    await fs.rm(imagePath, { force: true });
+    throw new ApiError(400, 'The uploaded file is not a valid supported image');
+  }
+
+  req.user.profileImage = `/uploads/${filename}`;
+  try {
+    await req.user.save();
+  } catch (error) {
+    await fs.rm(imagePath, { force: true });
+    throw error;
+  }
 
   res.json({
     success: true,
@@ -337,6 +363,7 @@ export const adminLogin = asyncHandler(async (req, res) => {
   if (!admin || !(await bcrypt.compare(password, admin.password))) {
     throw new ApiError(401, 'Invalid admin credentials');
   }
+  if (admin.isBlocked) throw new ApiError(403, 'This admin account has been blocked');
 
   signToken(res, admin, false);
   res.json({ success: true, user: safe(admin) });

@@ -1114,11 +1114,11 @@ function initHome() {
   if (accountLink) {
     api('/auth/me')
       .then(() => {
-        accountLink.href = 'pages/user/profile.html';
+        accountLink.href = '/pages/user/profile.html';
         accountLink.setAttribute('aria-label', 'View my account');
       })
       .catch(() => {
-        accountLink.href = 'pages/user/login.html';
+        accountLink.href = '/pages/user/login.html';
         accountLink.setAttribute('aria-label', 'Sign in to your account');
       });
   }

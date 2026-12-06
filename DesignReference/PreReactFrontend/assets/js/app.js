@@ -187,7 +187,7 @@ async function initRegister() {
       sessionStorage.setItem('otpPurpose', 'register');
       storeOtpTiming(data);
       showMessage(form, data.message || 'Account details saved. Check your email for the verification code.', 'success');
-      window.setTimeout(() => go('verify-otp.html'), 650);
+      window.setTimeout(() => go('verify-otp'), 650);
     } catch (error) {
       showMessage(form, formatError(error), 'error');
     } finally {
@@ -214,7 +214,7 @@ async function initLogin(admin = false) {
       const user = data.user || data.admin || {};
       if (admin && user.role && user.role !== 'admin') throw new Error('This account is not an admin account.');
       showMessage(form, data.message || 'Signed in successfully.', 'success');
-      window.setTimeout(() => go(admin ? '../admin/customers.html' : 'profile.html'), 450);
+      window.setTimeout(() => go(admin ? '../admin/customers' : 'profile'), 450);
     } catch (error) {
       showMessage(form, formatError(error), 'error');
     } finally {
@@ -290,7 +290,7 @@ async function initGoogleSignIn() {
             }),
           });
           showMessage(form, data.message || 'Signed in successfully with Google.', 'success');
-          window.setTimeout(() => go('profile.html'), 450);
+          window.setTimeout(() => go('profile'), 450);
         } catch (error) {
           showMessage(form, formatError(error), 'error');
         }
@@ -333,7 +333,7 @@ async function initOtp() {
       sessionStorage.removeItem('otpResendIn');
       sessionStorage.removeItem('otpRequestedAt');
       showMessage(form, data.message || 'Your email is verified.', 'success');
-      window.setTimeout(() => go('profile.html'), 650);
+      window.setTimeout(() => go('profile'), 650);
     } catch (error) {
       showMessage(form, formatError(error), 'error');
     } finally {
@@ -374,7 +374,7 @@ async function initForgot() {
       sessionStorage.setItem('otpPurpose', 'reset');
       storeOtpTiming(data);
       showMessage(form, data.message || 'If this email has an account, a reset code has been sent.', 'success');
-      window.setTimeout(() => go('reset-password.html'), 650);
+      window.setTimeout(() => go('reset-password'), 650);
     } catch (error) {
       showMessage(form, formatError(error), 'error');
     } finally {
@@ -402,7 +402,7 @@ async function initReset() {
       sessionStorage.removeItem('otpResendIn');
       sessionStorage.removeItem('otpRequestedAt');
       showMessage(form, data.message || 'Password reset complete. Sign in with your new password.', 'success');
-      window.setTimeout(() => go('login.html'), 850);
+      window.setTimeout(() => go('login'), 850);
     } catch (error) {
       showMessage(form, formatError(error), 'error');
     } finally {
@@ -432,14 +432,14 @@ async function requireCustomer() {
     const data = await api('/auth/me');
     const user = data.user || data.customer || {};
     if (user.role === 'admin') {
-      go('../admin/customers.html');
+      go('../admin/customers');
       return null;
     }
     return user;
   } catch (error) {
     clearLocalSession();
     showToast(formatError(error), 'error');
-    window.setTimeout(() => go('login.html'), 700);
+    window.setTimeout(() => go('login'), 700);
     return null;
   }
 }
@@ -534,7 +534,7 @@ async function initEditProfile() {
         });
         fillProfile(data.user || data);
         showMessage(form, data.message || 'Profile updated.', 'success');
-        window.setTimeout(() => go('profile.html'), 600);
+        window.setTimeout(() => go('profile'), 600);
       } catch (error) {
         showMessage(form, formatError(error), 'error');
       } finally {
@@ -582,7 +582,7 @@ async function initEditProfile() {
       });
       sessionStorage.removeItem('newEmail');
       showMessage(emailVerify, data.message || 'Email address updated.', 'success');
-      window.setTimeout(() => go('profile.html'), 650);
+      window.setTimeout(() => go('profile'), 650);
     } catch (error) {
       showMessage(emailVerify, formatError(error), 'error');
     } finally {
@@ -749,7 +749,7 @@ async function initAdminCustomers() {
   } catch (error) {
     clearLocalSession();
     if (error.status !== 401) showToast(formatError(error), 'error');
-    window.setTimeout(() => go('login.html'), 450);
+    window.setTimeout(() => go('login'), 450);
     return;
   }
 
@@ -790,7 +790,7 @@ async function initAdminCustomers() {
       body.innerHTML = `<tr><td colspan="6" class="empty-state">${escapeHtml(formatError(error))}</td></tr>`;
       if (error.status === 401 || error.status === 403) {
         clearLocalSession();
-        window.setTimeout(() => go('login.html'), 600);
+        window.setTimeout(() => go('login'), 600);
       }
     }
   };
@@ -827,7 +827,7 @@ async function initAdminCustomers() {
     event.preventDefault();
     try { await api('/auth/admin/logout', { method: 'POST' }); } catch (_) { /* Continue to sign-in. */ }
     clearLocalSession();
-    go('login.html');
+    go('login');
   });
   await load();
 }
@@ -836,15 +836,15 @@ function initHome() {
   $('#logout-button')?.addEventListener('click', async () => {
     try { await api('/auth/logout', { method: 'POST' }); } catch (_) { /* Continue to sign-in. */ }
     clearLocalSession();
-    go('login.html');
+    go('login');
   });
   const accountLink = $('#home-account-link');
   if (accountLink) {
     api('/auth/me').then(() => {
-      accountLink.href = 'pages/user/profile.html';
+      accountLink.href = 'pages/user/profile';
       accountLink.setAttribute('aria-label', 'View my account');
     }).catch(() => {
-      accountLink.href = 'pages/user/login.html';
+      accountLink.href = 'pages/user/login';
       accountLink.setAttribute('aria-label', 'Sign in to your account');
     });
   }
@@ -862,7 +862,7 @@ async function initAddressPreview() {
         <p><strong>${escapeHtml(address.fullName || '')}</strong></p>
         <p>${escapeHtml([address.line1, address.line2, address.landmark, address.city, address.state, address.pincode].filter(Boolean).join(', '))}</p>
         <p>${escapeHtml(address.phone || '')}</p>`
-      : 'No saved address yet. <a href="addresses.html">Add an address</a>';
+      : 'No saved address yet. <a href="addresses">Add an address</a>';
   } catch (error) {
     box.textContent = formatError(error);
   }

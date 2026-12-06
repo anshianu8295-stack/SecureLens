@@ -344,7 +344,9 @@ export default function CheckoutPage() {
       return;
     }
     if (paymentMethod === 'wallet' && Number(paymentOptions.wallet || 0) < payableAmount) {
-      setMessage('Your wallet balance is not enough. Choose another payment method or contact the administrator.');
+      setMessage(
+        'Your wallet balance is not enough. Choose another payment method or contact the administrator.',
+      );
       setError(true);
       return;
     }
@@ -624,7 +626,9 @@ export default function CheckoutPage() {
                       value="wallet"
                       checked={paymentMethod === 'wallet'}
                       onChange={() => setPaymentMethod('wallet')}
-                      disabled={Number(paymentOptions.wallet || 0) < payableAmount || payableAmount <= 0}
+                      disabled={
+                        Number(paymentOptions.wallet || 0) < payableAmount || payableAmount <= 0
+                      }
                     />
                     <span className="checkout-payment-icon">▣</span>
                     <span>

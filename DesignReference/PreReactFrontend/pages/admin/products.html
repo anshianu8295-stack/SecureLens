@@ -1,19 +1,119 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products | SecureLens Admin</title><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/catalog.css"><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/catalog.js"></script></head>
-<body class="admin-page"><div class="admin-shell"><aside class="admin-sidebar"><a class="brand" href="../../index.html"><span class="brand-mark">◉</span><span class="brand-name">SecureLens</span></a><div><small class="eyebrow" style="color:#aeb2c6;padding:0 14px">Workspace</small><nav class="admin-catalog-nav"><a href="customers.html">▦ &nbsp; Customers</a><a href="categories.html">▤ &nbsp; Categories</a><a class="active" href="products.html">▣ &nbsp; Products</a><a href="../../index.html">⌂ &nbsp; View storefront</a></nav></div><div style="margin-top:auto"><a id="admin-logout" href="#">↪ &nbsp; Sign out</a></div></aside>
-  <div class="admin-main"><header class="admin-topbar"><strong>Catalog management</strong><span class="badge">Administrator</span></header><main class="admin-content catalog-admin-content">
-    <div class="admin-title-row"><div><span class="eyebrow">SecureLens workspace</span><h1>Products</h1><p>Create camera listings, update stock, and control what customers can see.</p></div><a class="button secondary" href="categories.html">Manage categories →</a></div>
-    <section class="catalog-admin-form-card"><div class="catalog-admin-form-heading"><div><h2 id="product-form-title">Add a product</h2><p>Product images are center-cropped to 4:3 and resized before upload.</p></div><span class="catalog-admin-icon">▣</span></div>
-      <form id="admin-product-form" class="catalog-product-form">
-        <input id="product-id" type="hidden">
-        <div class="catalog-form-grid"><label>Product name<input id="product-name" maxlength="120" minlength="3" placeholder="e.g. Apex Dome 4K" required></label><label>SKU <span>(optional)</span><input id="product-sku" maxlength="40" placeholder="SL-APX-4K"></label></div>
-        <label>Description<textarea id="product-description" minlength="10" maxlength="5000" rows="4" placeholder="Describe the camera, its intended use, and included features." required></textarea></label>
-        <div class="catalog-form-grid catalog-form-grid-four"><label>Price<input id="product-price" type="number" min="0.01" max="99999999.99" step="0.01" required></label><label>Original price <span>(optional)</span><input id="product-compare-price" type="number" min="0.01" max="99999999.99" step="0.01"></label><label>Category<select id="product-category-admin" required><option value="">Choose a category</option></select></label><label>Stock<input id="product-stock" type="number" min="0" max="999999" step="1" required></label></div>
-        <div class="catalog-form-grid"><label>Publication<select id="product-publication"><option value="draft">Draft — hidden from customers</option><option value="published">Published — available to customers</option></select></label><label>Product highlights <span>(up to 8, one per line)</span><textarea id="product-highlights" rows="3" maxlength="1000" placeholder="4K UHD video\nColor night vision\nWeather-resistant housing"></textarea></label></div>
-        <label>Product images <span>(up to 8 images; JPG, PNG, or WEBP, 5 MB each)</span><input id="product-images" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="catalog-image-help">Each image will be center-cropped and resized to 1200 × 900 before it is sent.</small></label>
-        <div id="product-image-previews" class="product-image-previews" aria-live="polite"></div>
-        <div class="catalog-form-actions"><button id="save-product-button" class="button primary" type="submit">Save product</button><button id="cancel-product-edit" class="button secondary" type="button" hidden>Cancel edit</button><p id="product-form-message" class="commerce-message" aria-live="polite"></p></div>
-      </form>
-    </section>
-    <section class="table-card catalog-admin-table-card"><div class="table-toolbar"><div><h2>Product list</h2><p>Sorted by most recently created</p></div><div class="search-box catalog-admin-search"><input id="admin-product-search" type="search" maxlength="100" placeholder="Search name, SKU, or description" aria-label="Search products"><button id="clear-admin-product-search" class="button secondary" type="button">Clear</button><select id="admin-product-category" aria-label="Filter category"><option value="">All categories</option></select><select id="admin-product-status" aria-label="Filter publication status"><option value="all">All products</option><option value="published">Published</option><option value="draft">Draft</option><option value="deleted">Deleted</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Visibility</th><th>Created</th><th>Actions</th></tr></thead><tbody id="products-body"><tr><td colspan="7" class="empty-state">Loading products…</td></tr></tbody></table></div><div class="pagination"><span id="admin-product-page-label" class="muted">Page 1</span><button id="admin-product-prev" type="button" aria-label="Previous page">‹</button><button id="admin-product-next" type="button" aria-label="Next page">›</button></div></section>
-  </main></div></div></body></html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Products | SecureLens Admin</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/catalog.css">
+  <script defer src="../../assets/js/app.js"></script>
+  <script defer src="../../assets/js/catalog.js"></script>
+</head>
+
+<body class="admin-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar"><a class="brand" href="../../index"><span class="brand-mark">◉</span><span
+          class="brand-name">SecureLens</span></a>
+      <div><small class="eyebrow" style="color:#aeb2c6;padding:0 14px">Workspace</small>
+        <nav class="admin-catalog-nav"><a href="customers">▦ &nbsp; Customers</a><a href="categories">▤ &nbsp;
+            Categories</a><a class="active" href="products">▣ &nbsp; Products</a><a href="../../index">⌂ &nbsp; View
+            storefront</a></nav>
+      </div>
+      <div style="margin-top:auto"><a id="admin-logout" href="#">↪ &nbsp; Sign out</a></div>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-topbar"><strong>Catalog management</strong><span class="badge">Administrator</span></header>
+      <main class="admin-content catalog-admin-content">
+        <div class="admin-title-row">
+          <div><span class="eyebrow">SecureLens workspace</span>
+            <h1>Products</h1>
+            <p>Create camera listings, update stock, and control what customers can see.</p>
+          </div><a class="button secondary" href="categories">Manage categories →</a>
+        </div>
+        <section class="catalog-admin-form-card">
+          <div class="catalog-admin-form-heading">
+            <div>
+              <h2 id="product-form-title">Add a product</h2>
+              <p>Product images are center-cropped to 4:3 and resized before upload.</p>
+            </div><span class="catalog-admin-icon">▣</span>
+          </div>
+          <form id="admin-product-form" class="catalog-product-form">
+            <input id="product-id" type="hidden">
+            <div class="catalog-form-grid"><label>Product name<input id="product-name" maxlength="120" minlength="3"
+                  placeholder="e.g. Apex Dome 4K" required></label><label>SKU <span>(optional)</span><input
+                  id="product-sku" maxlength="40" placeholder="SL-APX-4K"></label></div>
+            <label>Description<textarea id="product-description" minlength="10" maxlength="5000" rows="4"
+                placeholder="Describe the camera, its intended use, and included features." required></textarea></label>
+            <div class="catalog-form-grid catalog-form-grid-four"><label>Price<input id="product-price" type="number"
+                  min="0.01" max="99999999.99" step="0.01" required></label><label>Original price
+                <span>(optional)</span><input id="product-compare-price" type="number" min="0.01" max="99999999.99"
+                  step="0.01"></label><label>Category<select id="product-category-admin" required>
+                  <option value="">Choose a category</option>
+                </select></label><label>Stock<input id="product-stock" type="number" min="0" max="999999" step="1"
+                  required></label></div>
+            <div class="catalog-form-grid"><label>Publication<select id="product-publication">
+                  <option value="draft">Draft — hidden from customers</option>
+                  <option value="published">Published — available to customers</option>
+                </select></label><label>Product highlights <span>(up to 8, one per line)</span><textarea
+                  id="product-highlights" rows="3" maxlength="1000"
+                  placeholder="4K UHD video\nColor night vision\nWeather-resistant housing"></textarea></label></div>
+            <label>Product images <span>(up to 8 images; JPG, PNG, or WEBP, 5 MB each)</span><input id="product-images"
+                type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="catalog-image-help">Each
+                image will be center-cropped and resized to 1200 × 900 before it is sent.</small></label>
+            <div id="product-image-previews" class="product-image-previews" aria-live="polite"></div>
+            <div class="catalog-form-actions"><button id="save-product-button" class="button primary" type="submit">Save
+                product</button><button id="cancel-product-edit" class="button secondary" type="button" hidden>Cancel
+                edit</button>
+              <p id="product-form-message" class="commerce-message" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+        <section class="table-card catalog-admin-table-card">
+          <div class="table-toolbar">
+            <div>
+              <h2>Product list</h2>
+              <p>Sorted by most recently created</p>
+            </div>
+            <div class="search-box catalog-admin-search"><input id="admin-product-search" type="search" maxlength="100"
+                placeholder="Search name, SKU, or description" aria-label="Search products"><button
+                id="clear-admin-product-search" class="button secondary" type="button">Clear</button><select
+                id="admin-product-category" aria-label="Filter category">
+                <option value="">All categories</option>
+              </select><select id="admin-product-status" aria-label="Filter publication status">
+                <option value="all">All products</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="deleted">Deleted</option>
+              </select></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Visibility</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-body">
+                <tr>
+                  <td colspan="7" class="empty-state">Loading products…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination"><span id="admin-product-page-label" class="muted">Page 1</span><button
+              id="admin-product-prev" type="button" aria-label="Previous page">‹</button><button id="admin-product-next"
+              type="button" aria-label="Next page">›</button></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

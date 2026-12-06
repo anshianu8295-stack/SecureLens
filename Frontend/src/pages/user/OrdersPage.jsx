@@ -132,8 +132,8 @@ export default function OrdersPage() {
                       ? 'Cash on Delivery'
                       : order.paymentMethod === 'wallet'
                         ? 'Wallet'
-                        : 'Razorpay'} ·{' '}
-                    {order.paymentStatus === 'cod_due' ? 'Pay on delivery' : order.paymentStatus}
+                        : 'Razorpay'}{' '}
+                    · {order.paymentStatus === 'cod_due' ? 'Pay on delivery' : order.paymentStatus}
                   </span>
                   <div>
                     <a

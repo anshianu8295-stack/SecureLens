@@ -37,9 +37,12 @@ export default async function applyWalletTransaction({
   let wallet = await Wallet.findOne({ user: userId }).session(session);
   if (!wallet) [wallet] = await Wallet.create([{ user: userId, balance: 0 }], { session });
   const balanceBefore = roundMoney(wallet.balance);
-  const balanceAfter = roundMoney(balanceBefore + (type === 'credit' ? normalizedAmount : -normalizedAmount));
+  const balanceAfter = roundMoney(
+    balanceBefore + (type === 'credit' ? normalizedAmount : -normalizedAmount),
+  );
   if (balanceAfter < 0) throw new ApiError(409, 'Wallet balance is not enough for this payment');
-  if (balanceAfter > 99999999.99) throw new ApiError(422, 'Wallet balance exceeds the allowed limit');
+  if (balanceAfter > 99999999.99)
+    throw new ApiError(422, 'Wallet balance exceeds the allowed limit');
 
   const updated = await Wallet.findOneAndUpdate(
     { _id: wallet._id, balance: balanceBefore },
@@ -56,7 +59,9 @@ export default async function applyWalletTransaction({
         source,
         amount: normalizedAmount,
         balanceAfter,
-        reason: String(reason || '').trim().slice(0, 300),
+        reason: String(reason || '')
+          .trim()
+          .slice(0, 300),
         order: orderId,
         actor: actorId,
         idempotencyKey,

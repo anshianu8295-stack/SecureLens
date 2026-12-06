@@ -5,7 +5,12 @@
   "scripts": {
     "dev": "npm --prefix Frontend run dev",
     "build": "npm --prefix Frontend run build",
+    "format": "prettier --write \"Frontend/src/**/*.{js,jsx,css}\" \"Frontend/vite.config.js\" \"Frontend/index.html\" \"Backend/**/*.js\" \"Backend/package.json\" \"Frontend/package.json\" \"package.json\"",
+    "format:check": "prettier --check \"Frontend/src/**/*.{js,jsx,css}\" \"Frontend/vite.config.js\" \"Frontend/index.html\" \"Backend/**/*.js\" \"Backend/package.json\" \"Frontend/package.json\" \"package.json\"",
     "seed:catalog": "npm --prefix Backend run seed:catalog",
     "migrate:inventory": "npm --prefix Backend run migrate:inventory"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
   }
 }

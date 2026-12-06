@@ -362,6 +362,7 @@ const completeRefundFlow = async ({ orderId, actorId, mode, reason, confirmCashR
   const prepared = await withTransaction(async (session) => {
     const order = await Order.findById(orderId).session(session);
     if (!order) throw new ApiError(404, 'Order not found');
+    const previousReturnStatus = order.returnRequest.status;
     if (
       mode === 'cancel' &&
       order.orderStatus === 'cancelled' &&
@@ -430,7 +431,6 @@ const completeRefundFlow = async ({ orderId, actorId, mode, reason, confirmCashR
           note: order.cancelReason,
         });
       } else {
-        const previousReturnStatus = order.returnRequest.status;
         order.returnRequest.status = 'completed';
         order.returnRequest.completedAt = new Date();
         order.inventoryState = 'returned';
@@ -483,7 +483,9 @@ const completeRefundFlow = async ({ orderId, actorId, mode, reason, confirmCashR
       if (mode === 'cancel') {
         const from = order.orderStatus;
         order.orderStatus = 'cancelled';
-        order.cancelReason = String(reason || '').trim().slice(0, 300);
+        order.cancelReason = String(reason || '')
+          .trim()
+          .slice(0, 300);
         order.inventoryState = 'released';
         order.orderHistory.push({
           event: 'admin_cancelled_wallet_refund',

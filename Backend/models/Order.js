@@ -90,15 +90,7 @@ const orderSchema = new mongoose.Schema(
     paymentMethod: { type: String, enum: ['cod', 'razorpay', 'wallet'], required: true },
     paymentStatus: {
       type: String,
-      enum: [
-        'cod_due',
-        'pending',
-        'failed',
-        'paid',
-        'refund_pending',
-        'refund_failed',
-        'refunded',
-      ],
+      enum: ['cod_due', 'pending', 'failed', 'paid', 'refund_pending', 'refund_failed', 'refunded'],
       required: true,
     },
     refundStatus: {

@@ -5,6 +5,8 @@ import { formatDate, request } from '../../services/orderApi.js';
 
 export const pageTitle = 'Inventory | SecureLens Admin';
 export const bodyClass = 'admin-page';
+AdminInventoryPage.pageTitle = pageTitle;
+AdminInventoryPage.bodyClass = bodyClass;
 const message = (error) => error?.message || 'Could not complete the request.';
 
 export default function AdminInventoryPage() {

@@ -28,8 +28,7 @@ export default function VerifyOtpPage() {
         <h1>Verify Your Identity</h1>{' '}
         <p className="intro">A 6-digit verification code was sent to your email address.</p>{' '}
         <p className="otp-recipient">
-          <span aria-hidden="true">✉</span>{' '}
-          <strong id="otp-email-label">your email address</strong>
+          <span aria-hidden="true">✉</span> <strong id="otp-email-label">your email address</strong>
         </p>{' '}
         <form id="otp-form" noValidate>
           <input id="otp-email" name="email" type="hidden" />

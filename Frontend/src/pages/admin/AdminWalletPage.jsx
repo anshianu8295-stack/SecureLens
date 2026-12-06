@@ -105,7 +105,9 @@ export default function AdminWalletPage() {
           <AdminWorkspaceNav />
         </div>
         <div style={{ marginTop: 'auto' }}>
-          <a id="admin-logout" href="#">↪ Sign out</a>
+          <a id="admin-logout" href="#">
+            ↪ Sign out
+          </a>
         </div>
       </aside>
       <div className="admin-main">
@@ -189,9 +191,9 @@ export default function AdminWalletPage() {
                       <div key={entry._id}>
                         <span>
                           <strong>{reasonLabel(entry.source)}</strong>
-                        <small>
-                          {entry.reason || '—'} · {new Date(entry.createdAt).toLocaleString()}
-                        </small>
+                          <small>
+                            {entry.reason || '—'} · {new Date(entry.createdAt).toLocaleString()}
+                          </small>
                         </span>
                         <strong className={entry.type === 'credit' ? 'is-credit' : 'is-debit'}>
                           {entry.type === 'credit' ? '+' : '−'} {formatMoney(entry.amount)}

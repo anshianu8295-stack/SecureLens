@@ -42,7 +42,7 @@
 
   const requireSignIn = () => {
     notify('Please sign in to save products and manage your cart.', true);
-    window.setTimeout(() => { window.location.href = userPage('login.html'); }, 600);
+    window.setTimeout(() => { window.location.href = userPage('login'); }, 600);
   };
 
   async function loadCartCount() {
@@ -69,7 +69,7 @@
     const id = idOf(product);
     const image = imagePath(product.images && product.images[0]);
     const unavailable = options.showAvailability && !product.available;
-    const link = unavailable ? '#' : `${userPage('product.html')}?id=${encodeURIComponent(id)}`;
+    const link = unavailable ? '#' : `${userPage('product')}?id=${encodeURIComponent(id)}`;
     const category = product.category && (product.category.name || product.category);
     const discount = Number(product.discountPercent || 0);
     return `<article class="reference-product-card catalog-product-card ${unavailable ? 'is-unavailable' : ''}">
@@ -146,7 +146,7 @@
         ? data.products.map((product) => productCard(product, saved.has(idOf(product)))).join('')
         : '<p class="catalog-empty-state">No published products are available yet. Please check back soon.</p>';
     } catch (error) {
-      grid.innerHTML = `<p class="catalog-empty-state">${escape(error.message)} <a href="pages/user/products.html">Open the catalog</a></p>`;
+      grid.innerHTML = `<p class="catalog-empty-state">${escape(error.message)} <a href="pages/user/products">Open the catalog</a></p>`;
     }
   }
 
@@ -247,9 +247,9 @@
   function renderProductDetails(product) {
     const root = $('#product-detail');
     const images = product.images || [];
-    const categoryUrl = product.category?.id ? `products.html?category=${encodeURIComponent(product.category.id)}` : 'products.html';
+    const categoryUrl = product.category?.id ? `products?category=${encodeURIComponent(product.category.id)}` : 'products';
     const outOfStock = !product.available;
-    root.innerHTML = `<nav class="product-breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>›</span><a href="products.html">Shop</a><span>›</span><a href="${escape(categoryUrl)}">${escape(product.category?.name || 'Products')}</a><span>›</span><strong>${escape(product.name)}</strong></nav>
+    root.innerHTML = `<nav class="product-breadcrumbs" aria-label="Breadcrumb"><a href="../../index">Home</a><span>›</span><a href="products">Shop</a><span>›</span><a href="${escape(categoryUrl)}">${escape(product.category?.name || 'Products')}</a><span>›</span><strong>${escape(product.name)}</strong></nav>
       <section class="product-detail-layout"><div class="product-gallery"><div class="product-gallery-main">${images[0] ? `<img id="product-main-image" src="${escape(imagePath(images[0]))}" alt="${escape(product.name)}" tabindex="0" title="Select to zoom">` : '<div class="catalog-image-placeholder">No product image</div>'}<span class="product-zoom-hint">Select image to zoom</span></div>
         ${images.length > 1 ? `<div class="product-gallery-thumbs" aria-label="Product images">${images.map((image, index) => `<button type="button" data-gallery-image="${index}" class="${index === 0 ? 'is-active' : ''}" aria-label="View image ${index + 1}"><img src="${escape(imagePath(image))}" alt=""></button>`).join('')}</div>` : ''}</div>
         <div class="product-detail-copy"><span class="reference-kicker">${escape(product.category?.name || 'SECURELENS SYSTEM')}</span><h1>${escape(product.name)}</h1>${product.sku ? `<p class="detail-sku">SKU ${escape(product.sku)}</p>` : ''}
@@ -257,7 +257,7 @@
           <p class="detail-description">${escape(product.description)}</p><div class="detail-stock ${outOfStock ? 'is-out' : ''}"><span></span>${outOfStock ? 'Currently unavailable' : `${product.stock} available in stock`}</div>
           ${product.highlights?.length ? `<div class="detail-highlights"><h2>Product highlights</h2><ul>${product.highlights.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></div>` : ''}
           <div class="product-detail-actions">${outOfStock ? '<button class="button primary" type="button" disabled>Currently unavailable</button>' : `<label class="detail-quantity">Quantity<select id="detail-quantity">${Array.from({ length: Math.min(10, product.stock) }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('')}</select></label><button class="button primary" type="button" data-add-to-cart data-product-id="${escape(idOf(product))}">Add to cart</button>`}<button class="button secondary" type="button" data-wishlist-toggle data-product-id="${escape(idOf(product))}" data-selected="false" aria-label="Add to wishlist" aria-pressed="false">♡ <span>Save for later</span></button></div>
-          ${outOfStock ? '<a class="cart-continue-link" href="products.html">Browse available products →</a>' : ''}</div></section>`;
+          ${outOfStock ? '<a class="cart-continue-link" href="products">Browse available products →</a>' : ''}</div></section>`;
     root.addEventListener('click', (event) => {
       const thumb = event.target.closest('[data-gallery-image]');
       if (thumb) {
@@ -277,7 +277,7 @@
     if (!root) return;
     const id = new URLSearchParams(window.location.search).get('id');
     if (!id || !/^[a-f\d]{24}$/i.test(id)) {
-      root.innerHTML = '<div class="catalog-empty-state"><h1>Product not found</h1><p>Choose an available item from the catalog.</p><a class="button primary" href="products.html">Browse products</a></div>';
+      root.innerHTML = '<div class="catalog-empty-state"><h1>Product not found</h1><p>Choose an available item from the catalog.</p><a class="button primary" href="products">Browse products</a></div>';
       return;
     }
     try {
@@ -297,8 +297,8 @@
         wishButton.innerHTML = '♥ <span>Saved to wishlist</span>';
       }
     } catch (error) {
-      root.innerHTML = `<div class="catalog-empty-state"><h1>Product unavailable</h1><p>${escape(error.message)} We will return you to the catalog.</p><a class="button primary" href="products.html">Browse products now</a></div>`;
-      if (error.status === 404) window.setTimeout(() => { window.location.href = 'products.html'; }, 2200);
+      root.innerHTML = `<div class="catalog-empty-state"><h1>Product unavailable</h1><p>${escape(error.message)} We will return you to the catalog.</p><a class="button primary" href="products">Browse products now</a></div>`;
+      if (error.status === 404) window.setTimeout(() => { window.location.href = 'products'; }, 2200);
     }
   }
 
@@ -306,13 +306,13 @@
     try {
       const data = await request('/auth/me');
       if (data.user?.role === 'admin') {
-        window.location.href = '../admin/customers.html';
+        window.location.href = '../admin/customers';
         return false;
       }
       return true;
     } catch (_) {
       notify('Sign in to access your cart and wishlist.', true);
-      window.setTimeout(() => { window.location.href = 'login.html'; }, 600);
+      window.setTimeout(() => { window.location.href = 'login'; }, 600);
       return false;
     }
   }
@@ -336,7 +336,7 @@
     if (!list) return;
     list.innerHTML = cart.items.length
       ? cart.items.map(cartItemMarkup).join('')
-      : '<div class="cart-empty-state"><span>⌑</span><h2>Your cart is empty</h2><p>Explore the catalog and add a camera system to get started.</p><a class="button primary" href="products.html">Browse products</a></div>';
+      : '<div class="cart-empty-state"><span>⌑</span><h2>Your cart is empty</h2><p>Explore the catalog and add a camera system to get started.</p><a class="button primary" href="products">Browse products</a></div>';
     $('#cart-item-count').textContent = String(cart.itemCount || 0);
     $('#cart-subtotal').textContent = money(cart.subtotal);
     $('#checkout-button').disabled = !cart.checkoutAllowed;
@@ -402,7 +402,7 @@
   function wishlistCard(product) {
     const image = imagePath(product.images?.[0]);
     const available = product.available;
-    const link = available ? `product.html?id=${encodeURIComponent(idOf(product))}` : '#';
+    const link = available ? `product?id=${encodeURIComponent(idOf(product))}` : '#';
     return `<article class="reference-product-card catalog-product-card wishlist-card ${available ? '' : 'is-unavailable'}"><div class="catalog-card-image-wrap"><a class="reference-product-image catalog-card-image" href="${escape(link)}">${image ? `<img src="${escape(image)}" alt="${escape(product.name)}">` : '<span class="catalog-image-placeholder">SecureLens</span>'}</a></div><div class="catalog-product-copy">${product.category?.name ? `<span class="catalog-card-category">${escape(product.category.name)}</span>` : ''}<h3><a href="${escape(link)}">${escape(product.name)}</a></h3><div class="catalog-price-row"><strong>${money(product.price)}</strong>${product.compareAtPrice > product.price ? `<del>${money(product.compareAtPrice)}</del>` : ''}</div>${available ? `<button class="catalog-add-button" type="button" data-wishlist-add-cart data-product-id="${escape(idOf(product))}">Add to cart</button>` : '<span class="catalog-stock-unavailable">Currently unavailable</span>'}<button class="plain-remove wishlist-remove" type="button" data-wishlist-remove data-product-id="${escape(idOf(product))}">Remove from wishlist</button></div></article>`;
   }
 
@@ -438,7 +438,7 @@
       if (data.user?.role !== 'admin') throw new Error('Admin access required');
       return true;
     } catch (_) {
-      window.location.href = 'login.html';
+      window.location.href = 'login';
       return false;
     }
   }
@@ -447,7 +447,7 @@
     $('#admin-logout')?.addEventListener('click', async (event) => {
       event.preventDefault();
       try { await request('/auth/admin/logout', { method: 'POST' }); } catch (_) { /* Keep returning to sign-in. */ }
-      window.location.href = 'login.html';
+      window.location.href = 'login';
     });
   }
 

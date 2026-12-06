@@ -39,7 +39,7 @@ const frontendDirectory = path.resolve(serverDirectory, '../Frontend');
 const frontendBuildDirectory = path.join(frontendDirectory, 'dist');
 const uploadsDirectory = path.resolve(serverDirectory, 'uploads');
 
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(cors({ origin: process.env.CLIENT_URL || false, credentials: true }));
 app.use((req, res, next) => {
   res.setHeader(
     'Referrer-Policy',
@@ -104,6 +104,8 @@ app.use(errorHandler);
 
 connectDB()
   .then(() =>
-    httpServer.listen(process.env.PORT, '127.0.0.1', () => console.log(`Server on ${process.env.PORT}`)),
+    httpServer.listen(process.env.PORT, '127.0.0.1', () =>
+      console.log(`Server on ${process.env.PORT}`),
+    ),
   )
   .catch((err) => console.error('DB connection failed:', err.message));

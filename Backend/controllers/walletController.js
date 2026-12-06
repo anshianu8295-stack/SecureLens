@@ -33,9 +33,13 @@ export const getMyWallet = asyncHandler(async (req, res) => {
 });
 
 export const findCustomerWallet = asyncHandler(async (req, res) => {
-  const email = String(req.query.email || '').trim().toLowerCase();
+  const email = String(req.query.email || '')
+    .trim()
+    .toLowerCase();
   if (!email) throw new ApiError(422, 'Enter a customer email address');
-  const user = await User.findOne({ email, role: 'user' }).select('_id name email phone isBlocked').lean();
+  const user = await User.findOne({ email, role: 'user' })
+    .select('_id name email phone isBlocked')
+    .lean();
   if (!user) throw new ApiError(404, 'Customer not found');
   const [wallet, transactions] = await Promise.all([
     Wallet.findOne({ user: user._id }).lean(),
@@ -45,11 +49,18 @@ export const findCustomerWallet = asyncHandler(async (req, res) => {
       .limit(20)
       .lean(),
   ]);
-  res.json({ success: true, customer: user, wallet: { balance: wallet?.balance || 0 }, transactions });
+  res.json({
+    success: true,
+    customer: user,
+    wallet: { balance: wallet?.balance || 0 },
+    transactions,
+  });
 });
 
 export const creditCustomerWallet = asyncHandler(async (req, res) => {
-  const email = String(req.body.email || '').trim().toLowerCase();
+  const email = String(req.body.email || '')
+    .trim()
+    .toLowerCase();
   const user = await User.findOne({ email, role: 'user' }).select('_id name email').lean();
   if (!user) throw new ApiError(404, 'Customer not found');
   const result = await withTransaction((session) =>
@@ -90,7 +101,9 @@ export const creditOrderRefundToWallet = asyncHandler(async (req, res) => {
       type: 'credit',
       source: 'refund',
       amount: current.totalAmount,
-      reason: String(req.body.reason || 'Approved order return').trim().slice(0, 300),
+      reason: String(req.body.reason || 'Approved order return')
+        .trim()
+        .slice(0, 300),
       orderId: current._id,
       actorId: req.user._id,
       idempotencyKey: `order:${current._id}:wallet-refund:return`,
@@ -136,4 +149,3 @@ export const creditOrderRefundToWallet = asyncHandler(async (req, res) => {
   });
   res.json({ success: true, message: 'Return completed and refund credited to wallet', order });
 });
-

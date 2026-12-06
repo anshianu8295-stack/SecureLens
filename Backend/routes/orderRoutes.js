@@ -21,7 +21,9 @@ router.get(
 router.post(
   '/',
   body('addressId').isMongoId().withMessage('Choose a valid delivery address'),
-  body('paymentMethod').isIn(['cod', 'razorpay', 'wallet']).withMessage('Choose a valid payment method'),
+  body('paymentMethod')
+    .isIn(['cod', 'razorpay', 'wallet'])
+    .withMessage('Choose a valid payment method'),
   body('idempotencyKey').isUUID(),
   body('couponCode')
     .optional({ values: 'falsy' })

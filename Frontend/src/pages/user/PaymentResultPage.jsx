@@ -107,7 +107,7 @@ export default function PaymentResultPage({ failed = false }) {
                   ? 'Your Cash on Delivery order has been placed.'
                   : order.paymentMethod === 'wallet'
                     ? 'Your SecureLens wallet payment was applied and your order is confirmed.'
-                  : 'Your payment was verified securely and your order is confirmed.'}
+                    : 'Your payment was verified securely and your order is confirmed.'}
             </p>
             {message && failed && <p className="order-alert is-error">{message}</p>}
             <div className="payment-result-summary">

@@ -26,10 +26,10 @@ const cartView = async (cart) => {
       : 0;
     const available = Boolean(
       productExists &&
-        product.status === 'published' &&
-        !product.isDeleted &&
-        activeCategoryIds.has(String(product.category)) &&
-        availableStock > 0,
+      product.status === 'published' &&
+      !product.isDeleted &&
+      activeCategoryIds.has(String(product.category)) &&
+      availableStock > 0,
     );
     const priceChanged = Boolean(productExists && cents(item.priceAtAdd) !== cents(product.price));
     let issue = '';

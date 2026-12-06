@@ -6,6 +6,8 @@ import { showCustomModal } from '../../services/customModal.js';
 
 export const pageTitle = 'Orders | SecureLens Admin';
 export const bodyClass = 'admin-page';
+AdminOrdersPage.pageTitle = pageTitle;
+AdminOrdersPage.bodyClass = bodyClass;
 
 const statusOptions = [
   'pending',

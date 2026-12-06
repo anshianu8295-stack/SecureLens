@@ -235,9 +235,14 @@ export const createOrder = asyncHandler(async (req, res) => {
           ],
           paymentHistory: [
             {
-              event: paymentMethod === 'wallet' ? 'wallet_payment_debited' : 'payment_session_created',
+              event:
+                paymentMethod === 'wallet' ? 'wallet_payment_debited' : 'payment_session_created',
               status:
-                paymentMethod === 'cod' ? 'cod_due' : paymentMethod === 'wallet' ? 'paid' : 'pending',
+                paymentMethod === 'cod'
+                  ? 'cod_due'
+                  : paymentMethod === 'wallet'
+                    ? 'paid'
+                    : 'pending',
               providerOrderId: gatewayOrder?.id || '',
               amount: totalAmount,
               actor: req.user._id,
