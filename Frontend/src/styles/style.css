@@ -2863,17 +2863,20 @@ td {
     height: 32px;
   }
   .reference-actions {
-    gap: 4px;
+    gap: 3px;
+    flex: 0 0 auto;
   }
   .reference-icon-link {
-    width: 24px;
+    width: 30px;
+    min-width: 30px;
+    height: 36px;
   }
-  .reference-icon-link:first-child,
-  .reference-icon-link:nth-child(2),
-  .reference-icon-link:nth-child(3),
-  .reference-icon-link:nth-child(4),
   .reference-divider {
     display: none;
+  }
+  .reference-account {
+    width: 32px;
+    height: 32px;
   }
   .reference-nav {
     gap: 20px;
@@ -2967,6 +2970,27 @@ td {
   }
   .reference-footer-bottom > span:last-child {
     gap: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .reference-header-inner {
+    gap: 8px;
+  }
+  .reference-brand {
+    gap: 7px;
+    font-size: 18px;
+  }
+  .reference-actions {
+    gap: 0;
+  }
+  .reference-icon-link {
+    width: 27px;
+    min-width: 27px;
+  }
+  .reference-account {
+    width: 30px;
+    height: 30px;
   }
 }
 
