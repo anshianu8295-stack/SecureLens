@@ -3,9 +3,38 @@ import { body, param, query } from 'express-validator';
 import { adminOnly } from '../middleware/auth.js';
 import validate from '../middleware/validate.js';
 import * as orders from '../controllers/adminOrderController.js';
+import { exportAdminOrders } from '../controllers/adminOrderExportController.js';
 
 const router = Router();
 router.use(adminOnly);
+
+router.get(
+  '/export/:format',
+  param('format').isIn(['pdf', 'xlsx']),
+  query('search').optional().isString().isLength({ max: 100 }),
+  query('status')
+    .optional()
+    .isIn(['all', 'pending', 'confirmed', 'shipped', 'out_for_delivery', 'delivered', 'cancelled']),
+  query('paymentStatus')
+    .optional()
+    .isIn([
+      'all',
+      'cod_due',
+      'pending',
+      'failed',
+      'paid',
+      'refund_pending',
+      'refund_failed',
+      'refunded',
+    ]),
+  query('method').optional().isIn(['all', 'cod', 'razorpay']),
+  query('returnStatus')
+    .optional()
+    .isIn(['all', 'none', 'requested', 'accepted', 'rejected', 'processing', 'completed']),
+  query('sort').optional().isIn(['newest', 'oldest', 'amount_high', 'amount_low']),
+  validate,
+  exportAdminOrders,
+);
 
 router.get(
   '/',

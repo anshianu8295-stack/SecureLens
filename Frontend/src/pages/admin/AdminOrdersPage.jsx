@@ -100,6 +100,15 @@ export default function AdminOrdersPage() {
   const canCancel = selected && ['pending', 'confirmed'].includes(selected.orderStatus);
   const moveTo = selected && nextStatus[selected.orderStatus];
   const returnedProducts = useMemo(() => detail?.inventory || [], [detail]);
+  const exportOrdersUrl = (format) => {
+    const params = new URLSearchParams({ sort });
+    if (search.trim()) params.set('search', search.trim());
+    if (status !== 'all') params.set('status', status);
+    if (paymentStatus !== 'all') params.set('paymentStatus', paymentStatus);
+    if (method !== 'all') params.set('method', method);
+    if (returnStatus !== 'all') params.set('returnStatus', returnStatus);
+    return `/api/admin/orders/export/${format}?${params.toString()}`;
+  };
 
   const runAction = async (path, options, successMessage) => {
     setActionBusy(true);
@@ -304,6 +313,14 @@ export default function AdminOrdersPage() {
               <span className="eyebrow">SecureLens workspace</span>
               <h1>Orders</h1>
               <p>Review customer orders, update delivery status, and resolve returns.</p>
+            </div>
+            <div className="admin-order-export-actions" aria-label="Download order reports">
+              <a className="button secondary" href={exportOrdersUrl('pdf')}>
+                Download PDF
+              </a>
+              <a className="button secondary" href={exportOrdersUrl('xlsx')}>
+                Download Excel
+              </a>
             </div>
           </div>
 

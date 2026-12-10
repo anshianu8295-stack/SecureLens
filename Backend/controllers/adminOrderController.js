@@ -136,21 +136,18 @@ export const reconcileAdminPayment = asyncHandler(async (req, res) => {
   });
 });
 
-export const listAdminOrders = asyncHandler(async (req, res) => {
-  const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
-  const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 10));
-  const search = String(req.query.search || '')
+export const buildAdminOrderQuery = async (query) => {
+  const search = String(query.search || '')
     .trim()
     .slice(0, 100);
   const filter = {};
-  if (req.query.status && req.query.status !== 'all') filter.orderStatus = req.query.status;
-  if (req.query.paymentStatus && req.query.paymentStatus !== 'all')
-    filter.paymentStatus = req.query.paymentStatus;
-  if (req.query.method && ['cod', 'razorpay'].includes(req.query.method))
-    filter.paymentMethod = req.query.method;
-  if (req.query.returnStatus && req.query.returnStatus !== 'all')
-    filter['returnRequest.status'] =
-      req.query.returnStatus === 'none' ? '' : req.query.returnStatus;
+  if (query.status && query.status !== 'all') filter.orderStatus = query.status;
+  if (query.paymentStatus && query.paymentStatus !== 'all')
+    filter.paymentStatus = query.paymentStatus;
+  if (query.method && ['cod', 'razorpay'].includes(query.method))
+    filter.paymentMethod = query.method;
+  if (query.returnStatus && query.returnStatus !== 'all')
+    filter['returnRequest.status'] = query.returnStatus === 'none' ? '' : query.returnStatus;
   if (search) {
     const expression = new RegExp(escapeRegex(search), 'i');
     const matchingUsers = await User.find({
@@ -175,7 +172,14 @@ export const listAdminOrders = asyncHandler(async (req, res) => {
     amount_high: { totalAmount: -1, createdAt: -1 },
     amount_low: { totalAmount: 1, createdAt: -1 },
   };
-  const sort = sortOptions[req.query.sort] || sortOptions.newest;
+  const sort = sortOptions[query.sort] || sortOptions.newest;
+  return { filter, sort };
+};
+
+export const listAdminOrders = asyncHandler(async (req, res) => {
+  const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+  const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 10));
+  const { filter, sort } = await buildAdminOrderQuery(req.query);
   const [orders, total] = await Promise.all([
     Order.find(filter)
       .populate('user', 'name email phone isBlocked')

@@ -4064,6 +4064,15 @@ td {
 .admin-page .admin-title-row {
   align-items: flex-end;
 }
+.admin-order-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.admin-order-export-actions .button {
+  white-space: nowrap;
+}
 .admin-page .admin-title-row h1 {
   margin: 5px 0 3px;
   font:
